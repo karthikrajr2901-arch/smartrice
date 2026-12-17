@@ -1,0 +1,66 @@
+.smart-score-section {
+  padding: 4rem 5%;
+  background-color: var(--white);
+}
+
+.score-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #fff9c4, #fff59d);
+  padding: 3rem;
+  border-radius: 20px;
+  gap: 3rem;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+}
+
+.score-badge {
+  width: 150px;
+  height: 150px;
+  background-color: var(--primary-color);
+  color: var(--white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  font-weight: 800;
+  border: 8px solid var(--white);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  flex-shrink: 0;
+}
+
+.score-content h2 {
+  font-size: 2rem;
+  color: var(--text-dark);
+  margin-bottom: 1rem;
+}
+
+.score-content p {
+  font-size: 1.1rem;
+  color: var(--text-light);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.score-content ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.score-content li {
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+@media (max-width: 768px) {
+  .score-container {
+    flex-direction: column;
+    text-align: center;
+    padding: 2rem;
+  }
+}

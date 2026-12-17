@@ -1,0 +1,25 @@
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  width: 100%;
+}
+
+/* Page containers for placeholder pages so they aren't unstyled */
+.page-container {
+  background: var(--white);
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  max-width: 1200px;
+  margin: 2rem auto;
+}
+
+.page-container h2 {
+  color: var(--primary-color);
+  margin-top: 0;
+}

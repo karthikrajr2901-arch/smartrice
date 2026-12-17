@@ -1,0 +1,10 @@
+function requireAdmin(req, res, next) {
+  if (!req.user || req.user.role !== 'admin') {
+    return res.status(403).json({
+      message: 'Access denied. Admin privileges are required.',
+    });
+  }
+  next();
+}
+
+module.exports = requireAdmin;
