@@ -26,18 +26,25 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 const MONGODB_URI = process.env.MONGODB_URI;
 
+const envFrontendUrls = (process.env.FRONTEND_URL || '')
+  .split(',')
+  .map((u) => u.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+
 const allowedOrigins = [
-  process.env.FRONTEND_URL,
+  ...envFrontendUrls,
   'http://localhost:5173',
   'http://localhost:5174',
-].filter(Boolean);
+];
 
 // Middleware
 app.use(helmet());
 
 app.use(cors({
   origin: (origin, callback) => {
-    if (!origin || allowedOrigins.includes(origin)) {
+    const cleanOrigin = origin ? origin.replace(/\/+$/, '') : '';
+    const isVercelApp = /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(cleanOrigin);
+    if (!origin || allowedOrigins.includes(cleanOrigin) || isVercelApp) {
       callback(null, true);
     } else {
       callback(new Error('Not allowed by CORS'));
